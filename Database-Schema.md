@@ -57,6 +57,21 @@
 * Comments.photoId references Photos.id
 
 
+## Views
+| column name    | data type | details                |
+|----------------|-----------|------------------------|
+| id             | integer   | primary key, not null  |
+| userId         | integer   | not null               |
+| albumId        | integer   | not null               |
+| photoId        | integer   | not null               |
+| created_at     | timestamp | not null, default: NOW |
+| updated_at     | timestamp | not null, default: NOW |
+
+* Views.userId references Users.id
+* Views.albumId references Albums.id
+* Views.photoId references Photos.id
+
+
 ## Favorites
 | column name    | data type | details                |
 |----------------|-----------|------------------------|
