@@ -1,11 +1,60 @@
-Table users {
-  id int [pk, increment] // auto-increment
-  username varchar(50) [not null, unique]
-  first_name varchar(100) [not null]
-  last_name varchar(100) [not null]
-  email varchar [not null, unique]
-  photo_URL text
-  hashed_password varchar [not null]
-  created_at timestamp
-  updated_at timestamp
-}
+# Database Schema
+
+## Users
+| column name    | data type | details                |
+|----------------|-----------|------------------------|
+| id             | integer   | primary key, not null  |
+| username       | varchar   | not null, unique       |
+| firstName      | varchar   | not null               |
+| lastName       | varchar   | not null               |
+| email          | varchar   | not null, unique       |
+| photoURL       | text      |                        |
+| hashedPassword | varchar   | not null               |
+| created_at     | timestamp | not null, default: NOW |
+| updated_at     | timestamp | not null, default: NOW |
+
+
+## Albums
+| column name    | data type | details                |
+|----------------|-----------|------------------------|
+| id             | integer   | primary key, not null  |
+| userId         | integer   | not null               |
+| title          | varchar   | not null               |
+| description    | text      |                        |
+| viewCount      | integer   | not null, default: 0   |
+| photoCount     | integer   | not null, default: 0   |
+| created_at     | timestamp | not null, default: NOW |
+| updated_at     | timestamp | not null, default: NOW |
+
+* Albums.userId references Users.id
+
+
+## Photos
+| column name    | data type | details                |
+|----------------|-----------|------------------------|
+| id             | integer   | primary key, not null  |
+| userId         | integer   | not null               |
+| albumId        | integer   | not null               |
+| photoURL       | text      | not null               |
+| title          | varchar   |                        |
+| description    | text      |                        |
+| viewCount      | integer   | not null, default: 0   |
+| created_at     | timestamp | not null, default: NOW |
+| updated_at     | timestamp | not null, default: NOW |
+
+* Photos.userId references Users.id
+* Photos.albumId references Albums.id
+
+
+## Comments
+| column name    | data type | details                |
+|----------------|-----------|------------------------|
+| id             | integer   | primary key, not null  |
+| userId         | integer   | not null               |
+| photoId        | integer   | not null               |
+| content        | text      | not null               |
+| created_at     | timestamp | not null, default: NOW |
+| updated_at     | timestamp | not null, default: NOW |
+
+* Comments.userId references Users.id
+* Comments.photoId references Photos.id
