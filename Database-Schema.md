@@ -21,8 +21,6 @@
 | userId         | integer   | not null               |
 | title          | varchar   | not null               |
 | description    | text      |                        |
-| viewCount      | integer   | not null, default: 0   |
-| photoCount     | integer   | not null, default: 0   |
 | created_at     | timestamp | not null, default: NOW |
 | updated_at     | timestamp | not null, default: NOW |
 
@@ -38,7 +36,6 @@
 | photoURL       | text      | not null               |
 | title          | varchar   |                        |
 | description    | text      |                        |
-| viewCount      | integer   | not null, default: 0   |
 | created_at     | timestamp | not null, default: NOW |
 | updated_at     | timestamp | not null, default: NOW |
 
