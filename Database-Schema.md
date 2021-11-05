@@ -58,3 +58,28 @@
 
 * Comments.userId references Users.id
 * Comments.photoId references Photos.id
+
+
+## Favorites
+| column name    | data type | details                |
+|----------------|-----------|------------------------|
+| id             | integer   | primary key, not null  |
+| userId         | integer   | not null               |
+| photoId        | integer   | not null               |
+| created_at     | timestamp | not null, default: NOW |
+| updated_at     | timestamp | not null, default: NOW |
+
+* Favorites.userId references Users.id
+* Favorites.photoId references Photos.id
+
+
+## Tags
+| column name    | data type | details                |
+|----------------|-----------|------------------------|
+| id             | integer   | primary key, not null  |
+| photoId        | integer   | not null               |
+| keyword        | varchar   | not null               |
+| created_at     | timestamp | not null, default: NOW |
+| updated_at     | timestamp | not null, default: NOW |
+
+* Tags.photoId references Photos.id
